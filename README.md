@@ -25,11 +25,14 @@ project, `pollen update -g`), then run `pollen update`.
 ```yaml
 repos:
   - repo: https://github.com/tosun-si/skills-core
-    revision: v0.4.0   # then `pollen autoupdate --freeze` pins its commit
+    revision: <latest tag>   # see Releases; `pollen autoupdate --freeze` then pins its commit
     paths:
-      - path: skills/python     # or pick domains: skills/docker, skills/cicd…
+      - path: skills/python     # or pick domains: skills/docker, skills/docs, skills/cicd…
       - path: skills/docker
 ```
+
+Replace `<latest tag>` with the newest tag on the
+[Releases](https://github.com/tosun-si/skills-core/releases) page.
 
 Everything else about pollen — pinning, updates, errors — is in its docs and in
 the `pollen` skill it ships (add `groupbees/pollen` with `path: skills`).
