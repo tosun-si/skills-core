@@ -1,0 +1,36 @@
+# Architecture — {{PROJECT_NAME}}
+
+How {{PROJECT_NAME}} is built and why. Commands to install, run and deploy it are
+in the [README](README.md).
+
+## Overview
+
+{{OVERVIEW}}
+
+```mermaid
+{{OVERVIEW_DIAGRAM}}
+```
+
+## Components
+
+{{COMPONENTS}}
+
+## Data flow
+
+{{DATA_FLOW}}
+
+## Data and storage
+
+{{DATA_AND_STORAGE}}
+
+## Design decisions
+
+{{DESIGN_DECISIONS}}
+
+## Constraints and invariants
+
+{{CONSTRAINTS}}
+
+## Limitations
+
+{{LIMITATIONS}}
