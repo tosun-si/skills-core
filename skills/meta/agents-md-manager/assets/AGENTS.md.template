@@ -17,15 +17,24 @@
 This repo follows these catalog skills. Change a convention there, not here:
 
 {{APPLIED_SKILLS}}
-<!-- e.g. ingestion-dag-generator — ELT DAG scaffold & templates -->
-<!-- e.g. dag-code-structure   — naming, tags, CI/CD conventions -->
+<!-- e.g. python-hexagonal-flat — package layout, ports & adapters -->
+<!-- e.g. python-uv-direnv      — uv project, local env -->
 
 ## Project specifics (not in any skill, not derivable from code)
 
-- **Jira**: {{JIRA}}
-- **GCP projects**: dev={{GCP_DEV}} · qua={{GCP_QUA}} · prd={{GCP_PRD}}
+- **Tracker**: {{TRACKER}}
+- **Cloud projects**: dev={{PROJECT_DEV}} · prd={{PROJECT_PRD}}
 - **Service accounts**: {{SERVICE_ACCOUNTS}}
 - **Non-obvious decisions**: {{DECISIONS}}
+
+## Docs in sync
+
+When a change makes one of these docs stale or incomplete, update it **in the same
+PR**; leave the others untouched:
+
+- `README.md` — install, configuration, run, test or deploy steps changed (`readme-manager`)
+- `ARCHITECTURE.md` — a component, data flow, store, source, consumer or constraint changed (`architecture-md-manager`); create it only when that skill says so
+- `AGENTS.md` — a project specific above changed (`agents-md-manager`)
 <!-- agents-md-manager:end -->
 
 <!-- Free zone — add durable, project-specific notes below. -->

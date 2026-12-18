@@ -1,6 +1,6 @@
 ---
 name: agents-md-manager
-description: Creates and updates a thin, project-local AGENTS.md (the cross-agent context standard read by GitHub Copilot, Cursor and Codex) plus a one-line CLAUDE.md bridge so Claude Code picks it up; holds only durable, non-derivable project context and points to the catalog skills as source of truth. Trigger when creating a new project or service, documenting a project for the next developer or for coding agents, creating or editing AGENTS.md or CLAUDE.md, or when a durable project decision should be recorded for agents. Skip for the design rationale (architecture-conventions) and run commands (README.md).
+description: Creates and updates a thin, project-local AGENTS.md (the cross-agent context standard read by GitHub Copilot, Cursor and Codex) plus a one-line CLAUDE.md bridge so Claude Code picks it up; holds only durable, non-derivable project context, points to the catalog skills as source of truth, and tells every agent to keep README.md, ARCHITECTURE.md and AGENTS.md in sync with its changes. Trigger when creating a new project or service, documenting a project for the next developer or for coding agents, creating or editing AGENTS.md or CLAUDE.md, or when a durable project decision or identifier (tracker, cloud project, service account) should be recorded for agents. Also used by generator skills as their last scaffold step. Skip for the design rationale (architecture-md-manager) and run commands (readme-manager).
 ---
 
 # Skill: AGENTS.md Manager
@@ -66,7 +66,7 @@ infer them from the repo and ask the user only for what cannot be inferred.
 | `PROJECT_ROOT` | Where the `AGENTS.md` lives | the repo root (standalone), or the service folder in a monorepo |
 | `DOMAIN` / `PROJECT_NAME` / `DESCRIPTION` | Project identity | Generator params or inferred |
 | `APPLIED_SKILLS` | Catalog skills that govern this repo | Inferred from how the repo was generated |
-| `PROJECT_SPECIFICS` | Jira key/epic, GCP projects per env, service accounts, non-obvious decisions | **Ask the user** — not derivable |
+| `PROJECT_SPECIFICS` | Tracker key/epic, cloud projects per env, service accounts, non-obvious decisions | **Ask the user** — not derivable |
 
 ## Managed block
 
@@ -85,18 +85,33 @@ markers is the user's and is never modified:
 
 ## `AGENTS.md` template
 
-The generated file is intentionally short (~20–30 lines): render
+The generated file is intentionally short (~30 lines): render
 [`assets/AGENTS.md.template`](assets/AGENTS.md.template) — read it when generating
 or updating the file, and fill every `{{PLACEHOLDER}}` (`none yet` when unknown).
-Its sections: *Identity*, *Conventions — source of truth* (referenced skills,
-never copied), *Project specifics* (only what no skill holds and the code does
-not show), then the free zone below the end marker.
+Its managed block holds four sections — fill them, never add a fifth:
+
+| Section | Fill with |
+|---------|-----------|
+| **Identity** | `DOMAIN`, `PROJECT_NAME`, `DESCRIPTION`, `REPO_LAYOUT` |
+| **Conventions — source of truth** | one bullet per applied catalog skill: `` `<skill>` — <one-line why> `` |
+| **Project specifics** | tracker, cloud projects per env, service accounts, non-obvious decisions (one line each, or `none yet`). When the project has an `ARCHITECTURE.md`, the decisions line points to it instead of listing them |
+| **Docs in sync** | kept as-is: the rule that makes an agent update README / ARCHITECTURE / AGENTS in the same PR, only when its change makes their content stale or incomplete. Drop the `ARCHITECTURE.md` bullet only if the project has none |
+
+The free zone below the end marker is the user's.
 
 The companion `CLAUDE.md` bridge is a **single line** (never more):
 
 ```
 @AGENTS.md
 ```
+
+### Why *Docs in sync* lives here
+
+Skill descriptions trigger on a best-effort match; `AGENTS.md` is loaded **on
+every run** by every tool. Putting the rule in the managed block is what makes
+an agent update the docs while it changes the code — without the developer
+asking. The detail of each file stays in its skill (`readme-manager`,
+`architecture-md-manager`, this one).
 
 ## Workflow
 
@@ -111,9 +126,9 @@ ls "$PROJECT_ROOT/AGENTS.md" 2>/dev/null && echo "exists → update" || echo "mi
 
 - Pull `DOMAIN` / `PROJECT_NAME` / `DESCRIPTION` / `REPO_LAYOUT` from the generator
   or infer them.
-- Derive `APPLIED_SKILLS` from how the repo was built (e.g. an ELT repo →
-  `ingestion-dag-generator` + `dag-code-structure`).
-- **Ask the user** for `PROJECT_SPECIFICS` (Jira, GCP projects, SAs, decisions) —
+- Derive `APPLIED_SKILLS` from how the repo was built (e.g. a CLI →
+  `python-hexagonal-flat` + `python-typer-cli` + `python-uv-direnv`).
+- **Ask the user** for `PROJECT_SPECIFICS` (tracker, cloud projects, SAs, decisions) —
   never invent them.
 
 ### Step 3 — Create or update
@@ -134,14 +149,13 @@ a skill, derivable from the code, or volatile.
 - **Never copy** convention bodies from skills — reference them by name only.
 - **Never record** code-derivable facts (folder layout, dependencies, schedule).
 - **Never edit** content outside the managed markers.
-- Keep the managed block **short** — if it grows past ~30 lines, something
+- Keep the managed block **short** — if it grows past ~35 lines, something
   code-derivable or skill-owned has crept in; remove it.
 - **`CLAUDE.md` stays a one-line bridge** (`@AGENTS.md`) — never duplicate the
   project context into it.
 - Write in **English**.
-- Place `AGENTS.md` at the **project root** matching `REPO_LAYOUT` (monorepo:
-  `<DOMAIN>/<PROJECT_NAME>/orchestration/`; standalone: repo root); the `CLAUDE.md`
-  bridge sits next to it.
+- Place `AGENTS.md` at the **project root** matching `REPO_LAYOUT` (standalone:
+  repo root; monorepo: the service folder); the `CLAUDE.md` bridge sits next to it.
 - This skill manages **project-local** files only — it never touches the
   user-level `~/.claude/CLAUDE.md` or `~/.agents/AGENTS.md`.
 
@@ -155,6 +169,7 @@ A generator can call this skill as its last scaffold step:
 
 ## References
 
+- `readme-manager` / `architecture-md-manager` — the other two files the *Docs in sync* rule keeps current
 - `python-hexagonal-clean-archi`, `cloud-run-cicd-gha` — example callers: a generator
   runs this skill at the end so the new repo ships with its own `AGENTS.md`
 - [Claude Code memory docs](https://code.claude.com/docs/en/memory) — Claude Code reads

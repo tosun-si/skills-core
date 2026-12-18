@@ -118,7 +118,7 @@ Anthropic / Google skill repos). Versioning is **catalog-wide, via git tags**:
 
 - **Folders / skill names**: `kebab-case`, unique across domains *and* modules
   (they install flat and map to a single `/<name>`)
-- **Domains**: `cicd`, `docker`, `env`, `gcp`, `git`, `meta`, `python`,
+- **Domains**: `cicd`, `docker`, `docs`, `env`, `gcp`, `git`, `meta`, `python`,
   `terraform`
 - **Branches**: `feat/skills/<domain>/<name>`, `fix/skills/<domain>/<name>`
 - **Commits**: descriptive titles, no Conventional Commits prefix, no

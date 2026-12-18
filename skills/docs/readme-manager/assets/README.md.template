@@ -1,0 +1,57 @@
+# {{PROJECT_NAME}}
+
+{{BADGES}}
+
+{{ONE_LINER}}
+
+## Description
+
+{{DESCRIPTION}}
+
+{{CATALOG_PATTERN}}
+
+See [ARCHITECTURE.md](ARCHITECTURE.md) for the design and the reasoning behind it.
+
+## Getting started
+
+### Prerequisites
+
+{{PREREQUISITES}}
+
+### Installation
+
+```bash
+git clone {{CLONE_URL}}
+```
+
+```bash
+cd {{PROJECT_DIR}}
+```
+
+{{SETUP_COMMANDS}}
+
+### Configuration
+
+{{CONFIGURATION}}
+
+### Usage
+
+{{USAGE}}
+
+## Development
+
+{{DEVELOPMENT}}
+
+## Deployment
+
+| Environment | Target | Triggered by |
+|-------------|--------|--------------|
+{{DEPLOYMENT_ROWS}}
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+{{LICENSE_LINE}}

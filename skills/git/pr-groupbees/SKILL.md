@@ -1,6 +1,6 @@
 ---
 name: pr-groupbees
-description: Pull Request title, description, and labeling conventions for GroupBees repos (github.com/groupbees/*). Trigger when creating or updating a PR in a GroupBees repository — any repo whose path or remote URL contains "groupbees". Includes the structured body template, label-driven release-notes categorization, the prerequisite that labels must be created in the repo before they can be applied (with the GroupBees color convention), and the merge strategy (squash by default, rebase-merge for PRs whose commits each stand on their own). Do NOT trigger for non-GroupBees work.
+description: Pull Request title, description, and labeling conventions for GroupBees repos (github.com/groupbees/*). Trigger when creating or updating a PR in a GroupBees repository — any repo whose path or remote URL contains "groupbees". Includes the structured body template, the docs-in-sync check (README, ARCHITECTURE, AGENTS), label-driven release-notes categorization, the prerequisite that labels must be created in the repo before they can be applied (with the GroupBees color convention), and the merge strategy (squash by default, rebase-merge for PRs whose commits each stand on their own). Do NOT trigger for non-GroupBees work.
 ---
 
 # GroupBees PR conventions
@@ -72,6 +72,23 @@ GroupBees color convention (consistent across repos, encoded in the script):
 | Orange | `D93F0B` | `fix` |
 | Light blue | `C5DEF5` | `docs` |
 | Grey | `EEEEEE` | `skip-changelog`, `dependencies` (excluded from notes) |
+
+## Docs in sync (before opening the PR)
+
+Check the diff against the docs it may make stale or incomplete, and fix those
+**in this PR** (the project's `AGENTS.md` carries the same rule). A doc the diff
+leaves true is not touched:
+
+| The diff changes… | Update | With |
+|-------------------|--------|------|
+| install, configuration, run, test or deploy steps (env var, command, CI trigger, environment) | `README.md` | the `readme-manager` skill |
+| a component, data flow, store, source, consumer or constraint | `ARCHITECTURE.md` — if the project has one, or if the skill says it now needs one | the `architecture-md-manager` skill |
+| a tracker key, cloud project, service account or durable decision | `AGENTS.md` | the `agents-md-manager` skill |
+
+**Missing files are created, whatever the diff.** If the project root has no
+`README.md` or no `AGENTS.md`, create it in this PR with the skill above, in
+`create` mode — this is how an existing repo joins the rule on its first
+agent-made PR. Never create `ARCHITECTURE.md` this way: that skill decides.
 
 ## `gh pr create` invocation
 
