@@ -1,0 +1,16 @@
+# Copy to the project root as .dockerignore
+target/
+build/
+.gradle/
+.idea/
+*.iml
+.vscode/
+.git/
+.github/
+.envrc
+.envrc.local
+.env*
+*.log
+Dockerfile*
+docker-bake.hcl
+README.md
