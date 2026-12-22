@@ -57,7 +57,8 @@ src/test/resources/usecases/<use-case>/<scenario>_{input,expected}.json
 infrastructure ──► application ──► domain
 ```
 
-- `domain` imports the JDK only: no Spring, JPA, Jackson, Vavr, commons-lang, SDK.
+- `domain` imports the JDK only, plus [Veto](https://github.com/tosun-si/veto) for
+  validation (no dependency): no Spring, JPA, Jackson, Vavr, commons-lang, SDK.
 - `application` imports `domain` only. No framework annotation either:
   `@Service`, `@Transactional`, `@Component` live in `infrastructure`.
 - `infrastructure` implements the ports, owns frameworks and wires everything.
@@ -126,8 +127,10 @@ public record TeamStats(TeamName team, List<PlayerStats> players) {   // aggrega
 - A **domain service** (`TeamStatsCalculator`) holds a rule that belongs to no
   single aggregate. It is a stateless `final` class with pure methods; a model
   never depends on a service.
-- Validation that must report **every** error (imports, user input) uses an
-  immutable accumulating validator — pattern in
+- Validation uses Veto (`fr.groupbees:veto`): a `Check` with `require` for the
+  invariant of a value object, a `static final Validator` for an input that
+  must report **every** error (imports, user input), in the anti-corruption
+  mapper. Patterns, batch and HTTP mapping in
   [references/validation.md](references/validation.md).
 
 ## Application
@@ -254,7 +257,7 @@ class ArchitectureTest {
 
     @ArchTest
     static final ArchRule domainIsPureJava = noClasses().that().resideInAPackage("..domain..")
-            .should().dependOnClassesThat().resideOutsideOfPackages("..domain..", "java..");
+            .should().dependOnClassesThat().resideOutsideOfPackages("..domain..", "java..", "fr.groupbees.veto..");
 }
 ```
 
