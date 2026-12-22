@@ -1,6 +1,6 @@
 ---
 name: docker-image-conventions
-description: Stack-agnostic conventions for writing production-grade Dockerfiles — multi-stage builds (builder + lean runtime), non-root user at runtime, smallest viable base image (alpine when possible, slim/debian when glibc-linked libs force it), split `ENTRYPOINT` / `CMD`, layered caching, `WORKDIR=/usr/local/src/app`. Includes per-language cheatsheets (Node, Go, Rust, JVM, Nginx) and a decision rubric for alpine vs slim. Trigger when creating, editing, or reviewing any Dockerfile, picking a runtime base image, dropping root in an existing image, or discussing image-size / hardening. For Python+uv specifically, see `python-docker-multistage` (it composes on top of this skill).
+description: Stack-agnostic conventions for writing production-grade Dockerfiles — multi-stage builds (builder + lean runtime), non-root user at runtime, smallest viable base image (alpine when possible, slim/debian when glibc-linked libs force it), split `ENTRYPOINT` / `CMD`, layered caching, `WORKDIR=/usr/local/src/app`. Includes per-language cheatsheets (Node, Go, Rust, Nginx) and a decision rubric for alpine vs slim. Trigger when creating, editing, or reviewing any Dockerfile, picking a runtime base image, dropping root in an existing image, or discussing image-size / hardening. For Python+uv see `python-docker-multistage`, for Java and GraalVM native see `java-docker-multistage` (both compose on top of this skill).
 ---
 
 # Production Docker images — multi-stage + non-root
@@ -129,8 +129,8 @@ read **only** the matching file:
 | Static site / SPA — *not yet proven* | [`references/nginx.md`](references/nginx.md) | `nginxinc/nginx-unprivileged` (listens on 8080) |
 | Go (static binary) — *not yet proven* | [`references/go.md`](references/go.md) | `golang:*-alpine` → `distroless/static:nonroot` |
 | Rust (release binary) — *not yet proven* | [`references/rust.md`](references/rust.md) | `rust:*-alpine` (musl) → `alpine` |
-| JVM (Java / Kotlin, Maven) — *not yet proven* | [`references/jvm.md`](references/jvm.md) | `temurin:*-jdk-alpine` → `temurin:*-jre-alpine` |
 | Python + uv | the `python-docker-multistage` skill | — |
+| Java (JVM, Spring Boot, GraalVM native) | the `java-docker-multistage` skill | — |
 
 ## Don't
 

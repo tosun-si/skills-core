@@ -1,0 +1,41 @@
+# syntax=docker/dockerfile:1.7
+# GraalVM native image for a Spring Boot app built with the Maven wrapper
+# (the spring-boot-starter-parent `native` profile + native-maven-plugin).
+# Replace <app> with the artifactId (the binary name) and in the labels.
+
+ARG GRAALVM_VERSION=25
+ARG APP_DIR=/usr/local/src/app
+
+# ---------- builder: GraalVM + Maven wrapper ----------
+FROM ghcr.io/graalvm/native-image-community:${GRAALVM_VERSION} AS builder
+ARG APP_DIR
+# The image sets an en_US.UTF-8 locale it does not ship: mvnw warns on every line.
+ENV LC_ALL=C.UTF-8
+WORKDIR ${APP_DIR}
+
+COPY mvnw pom.xml ./
+COPY .mvn ./.mvn
+RUN --mount=type=cache,target=/root/.m2 ./mvnw -B -q dependency:go-offline
+
+COPY src ./src
+# Mostly static: everything but glibc is linked in (zlib included), so the
+# runtime only needs glibc. Needs ~6-8 GB of RAM for a Spring Boot app.
+RUN --mount=type=cache,target=/root/.m2 ./mvnw -B -q -Pnative -DskipTests native:compile \
+      -DbuildArgs=--static-nolibc \
+ && cp target/<app> /tmp/app
+
+# ---------- runtime: distroless with glibc, non-root ----------
+FROM gcr.io/distroless/base-debian12:nonroot AS runtime
+ARG APP_DIR
+WORKDIR ${APP_DIR}
+
+LABEL org.opencontainers.image.title="<app>" \
+      org.opencontainers.image.description="<app> — GraalVM native image"
+
+COPY --from=builder --chown=nonroot:nonroot /tmp/app ./app
+
+USER nonroot
+EXPOSE 8080
+
+ENTRYPOINT ["./app"]
+CMD []
