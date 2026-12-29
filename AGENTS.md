@@ -64,7 +64,10 @@ with `pollen update`.
   2. `pollen validate` — the catalog deploys the way consumers deploy it.
   3. `scripts/skills-catalog.sh --check-readme` — the README table is
      generated (CI fails if it drifted). Duplicate leaf names fail check 2.
-  4. `shellcheck` on every `*.sh`.
+  4. `mise run lint`: the pre-commit hooks of `.pre-commit-config.yaml`
+     (whitespace, YAML/TOML, yamllint, shellcheck, zizmor on the workflows,
+     no AI attribution in commit messages), on the versions `mise.toml` and
+     `mise.lock` pin. `mise run check` runs 3 and 4 locally.
 - **No per-skill `README.md`.** The validator flags extra files at a skill root,
   and duplicated docs rot: the human docs ARE `SKILL.md`.
 

@@ -1,0 +1,23 @@
+min_version = "2026.12.20"
+
+[tools]
+pre-commit = "4.7.0"
+# Runs the Python hook environments (yamllint, shellcheck-py, zizmor).
+python = "3.13.11"
+
+[settings]
+lockfile = true
+disable_backends = ["asdf", "vfox"]
+
+[tasks.lint]
+description = "Run the pre-commit hooks on every file"
+run = "pre-commit run --all-files --show-diff-on-failure"
+
+[tasks.readme]
+description = "Regenerate the README skills table"
+run = "scripts/skills-catalog.sh --readme"
+
+[tasks.check]
+description = "Lint, then check that the README skills table is up to date"
+depends = ["lint"]
+run = "scripts/skills-catalog.sh --check-readme"

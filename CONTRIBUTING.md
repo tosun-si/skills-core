@@ -70,11 +70,19 @@ Rules enforced by CI ([`skill-validator`](https://github.com/agent-ecosystem/ski
 
 ### 3. Pre-merge checklist
 
+Once per clone, with [mise](https://mise.jdx.dev) installed:
+
+```bash
+mise trust && mise install
+pre-commit install   # pre-commit and commit-msg hooks
+```
+
 - [ ] Checked for overlap with `scripts/skills-catalog.sh --list` (extend, don't duplicate)
 - [ ] `SKILL.md` frontmatter has only `name` (= folder name) + `description`
 - [ ] The skill name is unique across all domains **and all modules**
 - [ ] `pollen validate` and `scripts/skills-catalog.sh --check-names` pass (CI runs them too)
-- [ ] Regenerated the README table: `scripts/skills-catalog.sh --readme`
+- [ ] Regenerated the README table: `scripts/skills-catalog.sh --readme` (`mise run readme`)
+- [ ] `mise run check` passes (pre-commit hooks + README table)
 - [ ] `skill-validator check --strict skills/` passes
 - [ ] Scripts and assets (if any) are functional and tested
 

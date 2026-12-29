@@ -39,6 +39,8 @@ The baseline holds:
   generated with protoc" pass.
   `default_install_hook_types: [pre-commit, commit-msg]` is what makes
   `pre-commit install` install it; without that key it never runs.
+  `default_stages: [pre-commit, pre-push, manual]` keeps the file hooks
+  out of the `commit-msg` run.
 
 ## Setting up a repo
 

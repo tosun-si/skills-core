@@ -36,7 +36,9 @@ jobs:
         run: echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
 
       - uses: docker/bake-action@v5
-        with: { files: docker-bake.hcl, push: true }
+        with:
+          files: docker-bake.hcl
+          push: true
         env:
           REGISTRY: ${{ env.GCP_REGION }}-docker.pkg.dev/${{ env.GCP_AR_PROJECT }}/${{ env.AR_REPOSITORY }}
           CACHE_REGISTRY: ${{ env.GCP_REGION }}-docker.pkg.dev/${{ env.GCP_AR_PROJECT }}/${{ env.AR_CACHE_REPOSITORY }}
