@@ -1,9 +1,12 @@
 ---
 name: python-uv-direnv
-description: Python-specific conventions for managing a uv-managed venv with direnv auto-activation. Covers two layouts — single-package (`pyproject.toml` at the repo root) and polyglot monorepo (Python project in a subfolder, venv activated from a root `.envrc`). Trigger when initializing a Python project, writing/editing the venv-activation block in a `.envrc`, choosing between root-vs-subfolder venv locations, or wiring uv into a polyglot repo. For generic direnv conventions (env-file mechanics, gitignore, stdlib helpers, per-stack cheatsheets like GCP / Terraform / JVM / Node), see the `direnv-local-env` skill — this one composes on top of it.
+description: Python-specific conventions for managing a uv-managed venv with direnv auto-activation. Covers two layouts — single-package (`pyproject.toml` at the repo root) and polyglot monorepo (Python project in a subfolder, venv activated from a root `.envrc`). Trigger when initializing a Python project, writing/editing the venv-activation block in a `.envrc`, choosing between root-vs-subfolder venv locations, or wiring uv into a polyglot repo. For generic direnv conventions (env-file mechanics, gitignore, stdlib helpers, per-stack cheatsheets like GCP / Terraform / JVM / Node), see the `direnv-local-env` skill — this one composes on top of it. For the same venv activation with mise (tools pinned in mise.toml), see mise-conventions.
 ---
 
 # Python venvs with uv + direnv auto-activation
+
+> With mise instead of direnv, the venv activation is one setting
+> (`python.uv_venv_auto`): see `mise-conventions`.
 
 - **Package manager**: `uv` (not Poetry, not Pipenv). Fast, modern,
   lockfile-based. Commits `pyproject.toml` and `uv.lock`.
