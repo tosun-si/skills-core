@@ -7,7 +7,7 @@ and Dependabot's `uv` ecosystem bumps them.
 
 ```yaml
   - repo: https://github.com/groupbees/pre-commit-hooks
-    rev: b5b4e8a5a83c0ca59b5d631aec483a9639c2f8d1  # frozen: v0.1.0
+    rev: e640c6cc48bc39e8b7adead49fa517fd29a59bcc  # frozen: v0.2.0
     hooks:
       - id: uv-ruff-check
       - id: uv-ruff-format
