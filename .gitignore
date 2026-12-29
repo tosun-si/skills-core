@@ -11,6 +11,9 @@ __pycache__/
 # Node (skill tooling)
 node_modules/
 
+# mise: personal overrides
+mise.local.toml
+
 # OS junk
 .DS_Store
 
