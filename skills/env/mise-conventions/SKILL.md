@@ -28,7 +28,7 @@ At the repository root, named `mise.toml`, committed. Start from
 [`assets/mise.toml`](assets/mise.toml).
 
 ```toml
-min_version = "2026.12.21"
+min_version = "2026.12.20"
 
 [tools]
 python = "3.13.11"
@@ -59,8 +59,10 @@ run = "pre-commit run --all-files --show-diff-on-failure"
   (`github:<owner>/<repo>`, `pypi:<name>`).
 - **`disable_backends = ["asdf", "vfox"]`**: those backends run third-party
   shell plugins on install; this turns the silent fallback into an error.
-- **`min_version`** = the mise version the file was written with, so an older
-  mise fails clearly instead of misreading the file.
+- **`min_version`** set to a mise release **at least a few days old**, so an
+  older mise fails clearly instead of misreading the file. Never the release
+  of the day: `jdx/mise-action` installs the newest release at least 24 hours
+  old, and a newer `min_version` fails every CI job before any tool installs.
 - **`lockfile = true`**: without it, no `mise.lock` is written.
 - **Every binary a hook, a task or a CI job shells out to is listed.** A tool
   missing here is a prerequisite someone discovers as `command not found`.

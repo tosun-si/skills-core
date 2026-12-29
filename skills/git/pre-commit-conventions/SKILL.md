@@ -32,9 +32,11 @@ The baseline holds:
   still passes. The asset config extends `default` and only relaxes what
   GitHub workflows need (`truthy` keys, one space before a pin comment,
   no line length).
-- **`no-ai-attribution`** (`commit-msg`): rejects a `Co-authored-by:` naming
-  an AI tool and a `Generated with Claude/Copilot/…` line. A human co-author
-  and "fixtures generated with protoc" pass.
+- **`no-ai-attribution`** (`commit-msg`, from
+  [groupbees/pre-commit-hooks](https://github.com/groupbees/pre-commit-hooks)):
+  rejects a `Co-authored-by:` naming an AI tool and a
+  `Generated with Claude/Copilot/…` line. A human co-author and "fixtures
+  generated with protoc" pass.
   `default_install_hook_types: [pre-commit, commit-msg]` is what makes
   `pre-commit install` install it; without that key it never runs.
 
@@ -81,10 +83,14 @@ is expected. Each repo pins its own revisions, Dependabot bumps them one repo
 at a time behind CI, and an old branch still runs the config it was written
 with. What must not be copied is **logic**. When repos share custom hooks
 (`no-ai-attribution`, a hook with long `entry`/`args`), move them to one hook
-repository (`<org>/pre-commit-hooks` with a `.pre-commit-hooks.yaml`; a
-remote hook may be `language: system`), and each repo lists only the ids,
-pinned by SHA like any upstream hook. The tool versions stay in each
-project's lockfile.
+repository with a `.pre-commit-hooks.yaml` (a remote hook may be
+`language: system`), and each repo lists only the ids, pinned by SHA like any
+upstream hook. The tool versions stay in each project's lockfile. For
+GroupBees that repository is
+[groupbees/pre-commit-hooks](https://github.com/groupbees/pre-commit-hooks)
+(`uv-ruff-check`, `uv-ruff-format`, `uv-mypy`, `no-ai-attribution`): add a
+shared hook there, with its pass and fail cases, rather than as a
+`repo: local` hook copied into several projects.
 
 ## Where a hook's tool comes from
 

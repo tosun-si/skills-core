@@ -35,13 +35,8 @@ repos:
         args:
           - --strict
 
-  - repo: local
+  # Shared GroupBees hooks: the logic lives there, pinned here by SHA.
+  - repo: https://github.com/groupbees/pre-commit-hooks
+    rev: b5b4e8a5a83c0ca59b5d631aec483a9639c2f8d1  # frozen: v0.1.0
     hooks:
       - id: no-ai-attribution
-        name: no AI attribution in the commit message
-        entry: '^\s*co-authored-by:.*\b(claude|anthropic|copilot|cursor|codex|gemini)\b|generated (with|by) \[?(claude|copilot|cursor|codex|gemini)'
-        language: pygrep
-        args:
-          - --ignore-case
-        stages:
-          - commit-msg

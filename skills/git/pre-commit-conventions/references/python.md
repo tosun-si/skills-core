@@ -6,6 +6,25 @@ ruff and mypy are dev dependencies pinned by `uv.lock`
 and Dependabot's `uv` ecosystem bumps them.
 
 ```yaml
+  - repo: https://github.com/groupbees/pre-commit-hooks
+    rev: b5b4e8a5a83c0ca59b5d631aec483a9639c2f8d1  # frozen: v0.1.0
+    hooks:
+      - id: uv-ruff-check
+      - id: uv-ruff-format
+      - id: uv-mypy
+```
+
+The shared hooks of
+[groupbees/pre-commit-hooks](https://github.com/groupbees/pre-commit-hooks)
+run `uv run --frozen ruff check --fix --force-exclude`, `ruff format
+--force-exclude` and `mypy` (no file names): the project only lists the ids.
+Outside GroupBees, or to change a hook for one project only, the same hooks
+inline:
+
+<details>
+<summary>Equivalent <code>repo: local</code> hooks</summary>
+
+```yaml
   - repo: local
     hooks:
       - id: ruff-check
@@ -33,6 +52,8 @@ and Dependabot's `uv` ecosystem bumps them.
           - pyi
         pass_filenames: false
 ```
+
+</details>
 
 - **`uv run --frozen`**: runs from `uv.lock` without re-resolving it, so a
   hook never rewrites the lockfile.
