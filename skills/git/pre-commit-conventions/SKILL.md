@@ -38,6 +38,54 @@ The baseline holds:
   `default_install_hook_types: [pre-commit, commit-msg]` is what makes
   `pre-commit install` install it; without that key it never runs.
 
+## Setting up a repo
+
+pre-commit reads only the repo's own `.pre-commit-config.yaml`: there is no
+`extends` and no remote config. Every repo carries its files, generated from
+this skill's assets. In one change:
+
+1. **`.pre-commit-config.yaml`** from the asset, plus the hooks of each stack
+   the repo holds (table above); drop a baseline id whose files the repo
+   cannot have. **`.yamllint.yaml`** from the asset. **`.tflint.hcl`** for
+   Terraform.
+2. **Pin pre-commit**: in `mise.toml` (`mise-conventions`), or in the `dev`
+   group of a uv project. A `setup` task runs `pre-commit install`.
+3. **Dependabot**: add the `pre-commit` ecosystem to `.github/dependabot.yml`
+   (snippet below), beside the stack's own (`uv`, `maven`).
+4. **CI**: a lint job, made a required check (below).
+5. **First run**: `pre-commit run --all-files`, and commit the fixes in a
+   separate commit (`Apply pre-commit fixers to the whole repository`), so the
+   setup commit stays reviewable.
+6. **`AGENTS.md`**: the three lines of [`references/agents.md`](references/agents.md);
+   optionally the Claude Code post-edit hook (`.claude/settings.json` and
+   `.claude/hooks/pre-commit-post-edit.sh`).
+7. **README / CONTRIBUTING**: `pre-commit install` (or `mise run setup`) in
+   the setup steps (`readme-manager`).
+
+```yaml
+# .github/workflows/ci.yml: the lint job
+  lint:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@<sha>  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@<sha>  # v5.8.0
+      - run: mise run lint
+```
+
+### Same hooks across many repos
+
+Three Python repos have three near-identical `.pre-commit-config.yaml`: that
+is expected. Each repo pins its own revisions, Dependabot bumps them one repo
+at a time behind CI, and an old branch still runs the config it was written
+with. What must not be copied is **logic**. When repos share custom hooks
+(`no-ai-attribution`, a hook with long `entry`/`args`), move them to one hook
+repository (`<org>/pre-commit-hooks` with a `.pre-commit-hooks.yaml`; a
+remote hook may be `language: system`), and each repo lists only the ids,
+pinned by SHA like any upstream hook. The tool versions stay in each
+project's lockfile.
+
 ## Where a hook's tool comes from
 
 **One version per tool.** If the editor runs ruff 0.17 and the hook ruff 0.15,
