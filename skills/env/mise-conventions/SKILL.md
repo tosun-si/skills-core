@@ -84,7 +84,9 @@ Three pins deliberately stay outside mise:
   JDK.
 - **Container images**: a `Dockerfile` `FROM python:3.13-slim` is read by no
   one but Docker. Keep its tag on the version `mise.toml` pins and bump both
-  in the same PR.
+  in the same PR; the `mise-docker-sync` hook of `pre-commit-conventions`
+  fails the commit, and the Dependabot PR, while they disagree. Do not install
+  mise in the image: use the official image of the tool.
 
 ### Stack notes
 

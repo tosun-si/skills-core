@@ -21,6 +21,11 @@
       - id: check-dependabot
       - id: check-cloudbuild
 
+  - repo: https://github.com/groupbees/pre-commit-hooks
+    rev: e640c6cc48bc39e8b7adead49fa517fd29a59bcc  # frozen: v0.2.0
+    hooks:
+      - id: mise-docker-sync
+
   - repo: local
     hooks:
       - id: hadolint
@@ -44,6 +49,13 @@
 - **hadolint and actionlint as local hooks** on the binaries `mise.toml` pins:
   their upstream hooks are either Docker (`hadolint-docker`) or need a Go
   toolchain to build (`actionlint`).
+- **mise-docker-sync** fails when a `FROM` or `COPY --from` image
+  (python, uv, eclipse-temurin, node, golang, rust, hashicorp/terraform, the
+  JDK of a maven image) disagrees with the nearest `mise.toml`, compared on
+  the version parts both give (`python:3.13-slim` matches `3.13.11`).
+  Dependabot bumps the Dockerfile but not `mise.toml`: its PR fails until both
+  move. In the same `groupbees/pre-commit-hooks` entry as the other shared
+  hooks when the repo already lists it.
 - **check-jsonschema** validates workflows, `dependabot.yml` and
   `cloudbuild.yaml` against their schemas; keep only the ids whose files the
   repo has.
