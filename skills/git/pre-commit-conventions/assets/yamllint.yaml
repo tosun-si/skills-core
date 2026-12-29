@@ -1,0 +1,19 @@
+# Copy to .yamllint.yaml at the repository root.
+# Start from the default rules and state only the deviations.
+extends: default
+
+rules:
+  # No `---` required at the top of a file.
+  document-start:
+    present: false
+  # Pinned image digests and long `run:` lines are legitimately long.
+  line-length: disable
+  # A GitHub workflow's `on:` key is a YAML 1.1 boolean: check values only.
+  truthy:
+    allowed-values:
+      - 'true'
+      - 'false'
+    check-keys: false
+  # `uses: org/action@<sha> # v4.2.0` has one space before the comment.
+  comments:
+    min-spaces-from-content: 1

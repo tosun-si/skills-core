@@ -1,9 +1,13 @@
 ---
 name: direnv-local-env
-description: Stack-agnostic conventions for managing local environment variables with direnv. Covers the committed `.envrc.example` + gitignored `.envrc` pattern, common stdlib helpers (`PATH_add`, `source_up`, `source_env_if_exists`, `layout`), monorepo layouts, the secret-split pattern (`.envrc.local`), and per-stack cheatsheets (GCP / Terraform / Terragrunt / Java / Kotlin / Node). Trigger when writing/editing any `.envrc`, choosing repo-root vs per-subfolder direnv, deciding between direnv and `.env` files, or wiring env vars for GCP, Terraform, JVM tooling, or any non-Python project. For uv-managed venv activation specifically, see the `python-uv-direnv` skill (it composes on top of this one).
+description: Stack-agnostic conventions for managing local environment variables with direnv. Covers the committed `.envrc.example` + gitignored `.envrc` pattern, common stdlib helpers (`PATH_add`, `source_up`, `source_env_if_exists`, `layout`), monorepo layouts, the secret-split pattern (`.envrc.local`), and per-stack cheatsheets (GCP / Terraform / Terragrunt / Java / Kotlin / Node). Trigger when writing/editing any `.envrc`, choosing repo-root vs per-subfolder direnv, deciding between direnv and `.env` files, or wiring env vars for GCP, Terraform, JVM tooling, or any non-Python project. For uv-managed venv activation specifically, see the `python-uv-direnv` skill (it composes on top of this one). When the project also needs pinned tool versions (Python, uv, Java, Terraform), see mise-conventions, and pick one of the two per repo.
 ---
 
 # Local env vars with direnv
+
+> **direnv or mise?** direnv loads the environment only. When the project also
+> needs pinned tools (Python, uv, Java, Terraform, linters) and shared tasks,
+> use `mise-conventions` instead. One loader per repo, never both.
 
 `direnv` reads a `.envrc` script the moment you `cd` into a directory and
 exports its variables into the shell. Tools like `gcloud`, `terraform`,

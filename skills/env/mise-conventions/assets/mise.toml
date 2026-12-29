@@ -1,0 +1,38 @@
+# Pins the dev tools, the dev environment and the project tasks.
+# Versions are exact and looked up when written (`mise latest <tool>`).
+min_version = "2026.12.21"
+
+[tools]
+pre-commit = "4.7.0"
+# Python project:
+python = "3.13.11"
+uv = "0.14.0"
+# Java project (Maven itself is pinned by ./mvnw):
+# java = "temurin-25.0.5+8.0.LTS"
+# Terraform / Terragrunt project:
+# terraform = "1.17.3"
+# terragrunt = "1.2.4"
+# tflint = "0.66.0"
+
+[settings]
+lockfile = true
+disable_backends = ["asdf", "vfox"]
+python.uv_venv_auto = true
+
+[env]
+UV_PYTHON_PREFERENCE = "only-system"
+LOG_LEVEL = "debug"
+# Secrets: names in .env.example (committed), values in .env (gitignored).
+_.file = { path = ".env", redact = true }
+
+[tasks.setup]
+description = "Install the project dependencies and the git hooks"
+run = ["uv sync", "pre-commit install"]
+
+[tasks.lint]
+description = "Run every pre-commit hook on the repository"
+run = "pre-commit run --all-files --show-diff-on-failure"
+
+[tasks.test]
+description = "Run the test suite"
+run = "uv run pytest"
